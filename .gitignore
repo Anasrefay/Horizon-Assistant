@@ -78,10 +78,8 @@ Thumbs.db
 Desktop.ini
 
 # ---------------------------------------------------------------------------
-# Generated employee database
+# SQLite temporary files
 # ---------------------------------------------------------------------------
-# Generated from data/employees_1.csv; rebuild it locally instead of committing.
-data/employees.db
 *.db-journal
 *.db-wal
 *.db-shm

@@ -77,7 +77,7 @@ src/callbacks.py       tool-call logging middleware
 │   └── callbacks.py     # tool-call logging middleware
 ├── data/
 │   ├── employees_1.csv  # employee records (200 rows)
-│   ├── employees.db     # SQLite database (generated locally, ignored by Git)
+│   ├── employees.db     # SQLite database (200 rows, tracked in Git)
 │   └── problems.csv     # support-ticket records
 ├── notebooks/
 │   └── employees_to_mongodb.ipynb  # employee chunks → MongoDB Atlas
@@ -122,8 +122,8 @@ used_leave_days, remaining_leave_days, salary_deductions_egp, bonus_egp
 
 ### `data/employees.db`
 
-SQLite database generated from `data/employees_1.csv`. It is **ignored by Git**
-because it is a generated file. Rebuild it locally with:
+SQLite database generated from `data/employees_1.csv` and included in the
+repository. Rebuild it if the CSV changes:
 
 ```bash
 python -c "import sqlite3, pandas as pd; pd.read_csv('data/employees_1.csv').to_sql('employees', sqlite3.connect('data/employees.db'), if_exists='replace', index=False)"
@@ -205,8 +205,8 @@ Never commit `.env`; it is excluded by `.gitignore`.
 
 1. Run `notebooks/employees_to_mongodb.ipynb` to upload the 200 employee chunks
    to `horizon.employees_chunks` and create the `employees_index` vector index.
-2. Rebuild the local SQLite database with the command in the
-   [employees.db](#dataemployeesdb) section.
+2. The included SQLite database is ready to use. If the CSV changes, rebuild it
+   with the command in the [employees.db](#dataemployeesdb) section.
 
 ### 5. Run the assistant
 
