@@ -1,0 +1,201 @@
+employee_id,employee_name,department,manager,annual_leave_entitlement,used_leave_days,remaining_leave_days,salary_deductions_egp,bonus_egp
+EMP001,Hassan Sabry,Finance,Mina Mostafa,21,2,19,300,2000
+EMP002,Dina Badawi,Administration and Facilities,Ali Hegazy,21,3,18,400,1500
+EMP003,Jana Hegazy,Operations,Sherif Farouk,21,10,11,100,1500
+EMP004,Ali Hegazy,Administration and Facilities,Dina Badawi,30,21,9,100,6000
+EMP005,Sherif Farouk,Operations,Jana Hegazy,21,9,12,100,4000
+EMP006,Yasmin Saad,Operations,Jana Hegazy,21,6,15,100,5000
+EMP007,Osama Osman,Information Technology,Alaa Fouad,21,14,7,300,1000
+EMP008,Alaa Fouad,Information Technology,Osama Osman,21,5,16,300,0
+EMP009,Mina Mostafa,Finance,Hassan Sabry,21,20,1,250,2000
+EMP010,Mostafa Salem,Human Resources,Omar Salem,21,7,14,300,1500
+EMP011,Youssef Soliman,Sales and Business Development,Rania Salem,21,4,17,0,0
+EMP012,Mohamed Mahmoud,Administration and Facilities,Dina Badawi,21,19,2,500,0
+EMP013,Rania Salem,Sales and Business Development,Youssef Soliman,21,20,1,250,1000
+EMP014,Nadia Salem,Operations,Sherif Farouk,21,7,14,0,6000
+EMP015,Ahmed Ibrahim,Sales and Business Development,Youssef Soliman,21,3,18,500,2500
+EMP016,Farida Saad,Legal and Compliance,Mennatallah Mahmoud,30,30,0,400,4000
+EMP017,Omar Salem,Human Resources,Mostafa Salem,30,7,23,0,3000
+EMP018,Youssef Amer,Sales and Business Development,Youssef Soliman,21,21,0,200,4000
+EMP019,Mahmoud Lotfy,Information Technology,Alaa Fouad,21,14,7,250,4000
+EMP020,Wael Ibrahim,Information Technology,Alaa Fouad,21,17,4,150,500
+EMP021,Nour Salem,Sales and Business Development,Rania Salem,21,7,14,300,1500
+EMP022,Yasser Zaki,Information Technology,Alaa Fouad,21,8,13,150,0
+EMP023,Mona Mansour,Human Resources,Omar Salem,21,10,11,0,4000
+EMP024,Dina Khaled,Sales and Business Development,Youssef Soliman,30,7,23,100,500
+EMP025,Jana Sabry,Administration and Facilities,Dina Badawi,30,13,17,0,4000
+EMP026,Mennatallah Mahmoud,Legal and Compliance,Farida Saad,21,6,15,100,2500
+EMP027,Laila Rashad,Human Resources,Mostafa Salem,21,18,3,100,3000
+EMP028,Mostafa Nasser,Operations,Jana Hegazy,21,9,12,500,2500
+EMP029,Sara Nasser,Information Technology,Alaa Fouad,21,17,4,500,5000
+EMP030,Hazem Mansour,Administration and Facilities,Dina Badawi,21,8,13,100,3000
+EMP031,Tarek Mostafa,Human Resources,Mostafa Salem,21,21,0,300,2500
+EMP032,Yasmin Nabil,Operations,Jana Hegazy,21,4,17,250,4000
+EMP033,Ayman Nabil,Information Technology,Osama Osman,21,18,3,250,6000
+EMP034,Hazem Osman,Human Resources,Mostafa Salem,30,13,17,0,3000
+EMP035,Habiba Shaker,Sales and Business Development,Youssef Soliman,30,12,18,0,1000
+EMP036,Omar Zaki,Finance,Mina Mostafa,21,12,9,0,2500
+EMP037,Mariam Saad,Finance,Mina Mostafa,21,15,6,0,4000
+EMP038,Tarek Ali,Administration and Facilities,Dina Badawi,21,11,10,0,6000
+EMP039,Mazen Shaker,Information Technology,Osama Osman,21,20,1,0,0
+EMP040,Wael Nasser,Administration and Facilities,Dina Badawi,30,0,30,250,500
+EMP041,Habiba Mostafa,Administration and Facilities,Dina Badawi,30,21,9,0,5000
+EMP042,Mostafa Mansour,Finance,Hassan Sabry,21,8,13,500,2000
+EMP043,Ali Elsayed,Information Technology,Osama Osman,21,3,18,500,500
+EMP044,Mina Khaled,Sales and Business Development,Rania Salem,30,0,30,0,5000
+EMP045,Fady Youssef,Legal and Compliance,Mennatallah Mahmoud,21,6,15,0,5000
+EMP046,Yasser Osman,Finance,Hassan Sabry,30,24,6,0,6000
+EMP047,Mostafa Lotfy,Sales and Business Development,Youssef Soliman,21,18,3,500,0
+EMP048,Basma Ibrahim,Operations,Sherif Farouk,21,21,0,0,0
+EMP049,Mina Nasser,Finance,Mina Mostafa,30,13,17,150,0
+EMP050,Habiba Lotfy,Operations,Sherif Farouk,21,20,1,150,500
+EMP051,Rania Mostafa,Operations,Sherif Farouk,30,16,14,300,1500
+EMP052,Omar Saad,Operations,Sherif Farouk,21,18,3,0,2000
+EMP053,Dina Ragab,Operations,Jana Hegazy,21,2,19,0,3000
+EMP054,Basma Badawi,Sales and Business Development,Youssef Soliman,21,18,3,250,6000
+EMP055,Lina Salem,Human Resources,Omar Salem,21,15,6,0,500
+EMP056,Khaled Nabil,Information Technology,Alaa Fouad,21,8,13,0,1500
+EMP057,Mona Rashad,Legal and Compliance,Mennatallah Mahmoud,21,16,5,0,0
+EMP058,Hassan Lotfy,Administration and Facilities,Dina Badawi,21,15,6,200,1000
+EMP059,Mazen Amer,Information Technology,Alaa Fouad,21,15,6,150,0
+EMP060,Omar Youssef,Operations,Jana Hegazy,21,12,9,400,1000
+EMP061,Ramy Hassan,Operations,Sherif Farouk,21,11,10,150,4000
+EMP062,Ramy Fathy,Human Resources,Omar Salem,21,17,4,0,2000
+EMP063,Basma Nasser,Sales and Business Development,Rania Salem,21,8,13,0,0
+EMP064,Eman Osman,Administration and Facilities,Dina Badawi,21,17,4,500,500
+EMP065,Tamer Nabil,Sales and Business Development,Youssef Soliman,21,15,6,0,5000
+EMP066,Reem Shaker,Operations,Sherif Farouk,21,6,15,0,1000
+EMP067,Eman Elsayed,Operations,Sherif Farouk,30,0,30,400,4000
+EMP068,Yasmin Hegazy,Information Technology,Osama Osman,21,1,20,200,1500
+EMP069,Mona Khaled,Information Technology,Osama Osman,21,15,6,0,0
+EMP070,Ali Gaber,Administration and Facilities,Ali Hegazy,21,14,7,0,500
+EMP071,Hassan Ali,Sales and Business Development,Youssef Soliman,21,15,6,0,0
+EMP072,Nadia Shaker,Administration and Facilities,Ali Hegazy,21,18,3,300,6000
+EMP073,Dina Ali,Finance,Hassan Sabry,30,25,5,250,1500
+EMP074,Rawan Soliman,Operations,Jana Hegazy,21,3,18,200,2500
+EMP075,Omar Ali,Legal and Compliance,Farida Saad,21,12,9,150,3000
+EMP076,Nadia Rashad,Human Resources,Omar Salem,21,13,8,0,5000
+EMP077,Nour Sabry,Operations,Jana Hegazy,21,3,18,500,1000
+EMP078,Lina Fouad,Operations,Jana Hegazy,21,2,19,0,1000
+EMP079,Khaled Ali,Finance,Hassan Sabry,21,5,16,0,2500
+EMP080,Nour Ibrahim,Administration and Facilities,Ali Hegazy,21,15,6,0,0
+EMP081,Lina Youssef,Operations,Jana Hegazy,21,9,12,400,3000
+EMP082,Youssef Abdelrahman,Operations,Jana Hegazy,21,8,13,500,6000
+EMP083,Youssef Zaki,Operations,Jana Hegazy,21,17,4,0,6000
+EMP084,Habiba Salem,Sales and Business Development,Youssef Soliman,21,4,17,0,0
+EMP085,Mazen Mostafa,Sales and Business Development,Youssef Soliman,21,19,2,400,5000
+EMP086,Mostafa Mahmoud,Information Technology,Alaa Fouad,21,14,7,400,1500
+EMP087,Salma Ali,Information Technology,Alaa Fouad,21,16,5,200,3000
+EMP088,Heba Ibrahim,Sales and Business Development,Rania Salem,30,1,29,100,2000
+EMP089,Hazem Zaki,Operations,Sherif Farouk,30,7,23,300,5000
+EMP090,Nadia Mahmoud,Administration and Facilities,Dina Badawi,21,21,0,0,5000
+EMP091,Hana Soliman,Finance,Hassan Sabry,21,5,16,150,4000
+EMP092,Basma Fathy,Operations,Sherif Farouk,21,5,16,250,2500
+EMP093,Hassan Zaki,Sales and Business Development,Rania Salem,21,15,6,0,2500
+EMP094,Farida Soliman,Operations,Sherif Farouk,21,3,18,0,2000
+EMP095,Mostafa Fathy,Sales and Business Development,Rania Salem,21,9,12,300,2500
+EMP096,Mazen Khaled,Finance,Hassan Sabry,21,10,11,0,2000
+EMP097,Sherif Osman,Information Technology,Osama Osman,21,12,9,200,0
+EMP098,Hany Sabry,Administration and Facilities,Ali Hegazy,21,6,15,200,2000
+EMP099,Mai Sabry,Operations,Sherif Farouk,21,1,20,0,1500
+EMP100,Youssef Hassan,Finance,Hassan Sabry,21,14,7,400,3000
+EMP101,Kareem Abdelrahman,Administration and Facilities,Dina Badawi,30,20,10,250,1000
+EMP102,Laila Mostafa,Information Technology,Osama Osman,21,0,21,200,2500
+EMP103,Youssef Elsayed,Information Technology,Osama Osman,21,3,18,150,0
+EMP104,Hassan Fouad,Administration and Facilities,Dina Badawi,21,9,12,200,1500
+EMP105,Adel Khaled,Operations,Sherif Farouk,21,15,6,0,3000
+EMP106,Basma Adel,Operations,Jana Hegazy,21,19,2,200,500
+EMP107,Mennatallah Ibrahim,Sales and Business Development,Youssef Soliman,21,13,8,0,4000
+EMP108,Mennatallah Salem,Operations,Sherif Farouk,21,9,12,400,1500
+EMP109,Osama Gaber,Administration and Facilities,Ali Hegazy,21,14,7,200,3000
+EMP110,Khaled Osman,Sales and Business Development,Rania Salem,21,17,4,100,3000
+EMP111,Shaimaa Elsayed,Administration and Facilities,Ali Hegazy,21,7,14,250,2500
+EMP112,Farida Gaber,Operations,Jana Hegazy,21,13,8,0,2000
+EMP113,Heba Nasser,Information Technology,Alaa Fouad,21,12,9,100,6000
+EMP114,Mariam Fouad,Human Resources,Mostafa Salem,21,1,20,0,4000
+EMP115,Ahmed Zaki,Legal and Compliance,Mennatallah Mahmoud,21,14,7,0,4000
+EMP116,Noha Elsayed,Sales and Business Development,Rania Salem,30,4,26,100,6000
+EMP117,Sherif Sabry,Sales and Business Development,Youssef Soliman,30,25,5,0,2000
+EMP118,Yasmin Mostafa,Sales and Business Development,Rania Salem,21,10,11,300,4000
+EMP119,Mennatallah Khaled,Sales and Business Development,Rania Salem,21,20,1,400,3000
+EMP120,Adel Mostafa,Information Technology,Osama Osman,21,7,14,300,6000
+EMP121,Mennatallah Mostafa,Operations,Sherif Farouk,21,2,19,100,0
+EMP122,Rawan Elsayed,Operations,Jana Hegazy,21,9,12,0,0
+EMP123,Samir Fathy,Information Technology,Alaa Fouad,21,9,12,0,2000
+EMP124,Tamer Abdelrahman,Operations,Sherif Farouk,30,16,14,100,5000
+EMP125,Hassan Hegazy,Legal and Compliance,Farida Saad,30,2,28,250,2500
+EMP126,Wael Mansour,Operations,Jana Hegazy,21,18,3,0,1000
+EMP127,Nada Saad,Operations,Sherif Farouk,21,14,7,0,6000
+EMP128,Lina Fathy,Finance,Hassan Sabry,21,14,7,0,6000
+EMP129,Nour Rashad,Finance,Hassan Sabry,30,30,0,0,5000
+EMP130,Adel Amer,Operations,Sherif Farouk,21,13,8,400,1500
+EMP131,Ghada Lotfy,Operations,Sherif Farouk,21,6,15,100,3000
+EMP132,Omar Ibrahim,Human Resources,Mostafa Salem,21,18,3,0,5000
+EMP133,Aya Nabil,Operations,Sherif Farouk,21,9,12,0,6000
+EMP134,Shaimaa Fathy,Operations,Sherif Farouk,21,18,3,300,0
+EMP135,Mahmoud Hassan,Administration and Facilities,Ali Hegazy,21,9,12,500,1000
+EMP136,Wael Badawi,Sales and Business Development,Rania Salem,21,6,15,250,1500
+EMP137,Walid Saad,Information Technology,Osama Osman,21,20,1,300,0
+EMP138,Adel Youssef,Administration and Facilities,Ali Hegazy,21,1,20,250,2000
+EMP139,Rawan Osman,Sales and Business Development,Youssef Soliman,30,9,21,0,2500
+EMP140,Rania Hegazy,Finance,Hassan Sabry,21,17,4,0,4000
+EMP141,Fady Elsayed,Finance,Mina Mostafa,21,8,13,150,1500
+EMP142,Ahmed Mostafa,Sales and Business Development,Rania Salem,21,14,7,0,500
+EMP143,Reem Amer,Information Technology,Osama Osman,21,21,0,100,4000
+EMP144,Samir Elsayed,Human Resources,Omar Salem,30,12,18,0,1500
+EMP145,Mahmoud Ragab,Operations,Jana Hegazy,21,21,0,400,6000
+EMP146,Osama Mahmoud,Operations,Sherif Farouk,21,20,1,0,0
+EMP147,Rania Khaled,Sales and Business Development,Youssef Soliman,21,19,2,200,2000
+EMP148,Fady Khaled,Information Technology,Osama Osman,21,20,1,150,1500
+EMP149,Mahmoud Gaber,Operations,Sherif Farouk,30,1,29,0,1500
+EMP150,Osama Amer,Information Technology,Alaa Fouad,30,7,23,200,500
+EMP151,Habiba Ali,Sales and Business Development,Rania Salem,21,21,0,400,4000
+EMP152,Alaa Adel,Operations,Sherif Farouk,21,4,17,100,6000
+EMP153,Mostafa Zaki,Information Technology,Osama Osman,21,19,2,100,1500
+EMP154,Tarek Adel,Finance,Hassan Sabry,21,6,15,150,3000
+EMP155,Doaa Elsayed,Operations,Jana Hegazy,21,3,18,300,2000
+EMP156,Mennatallah Lotfy,Operations,Sherif Farouk,30,8,22,0,0
+EMP157,Hazem Abdelrahman,Information Technology,Alaa Fouad,30,6,24,300,6000
+EMP158,Rawan Khaled,Operations,Jana Hegazy,30,10,20,0,500
+EMP159,Basma Sabry,Administration and Facilities,Dina Badawi,30,24,6,200,1000
+EMP160,Khaled Nasser,Administration and Facilities,Dina Badawi,21,7,14,0,500
+EMP161,Amira Youssef,Operations,Jana Hegazy,21,4,17,0,4000
+EMP162,Mennatallah Nabil,Administration and Facilities,Ali Hegazy,21,3,18,300,0
+EMP163,Mohamed Youssef,Human Resources,Mostafa Salem,30,25,5,500,1000
+EMP164,Rawan Sabry,Legal and Compliance,Mennatallah Mahmoud,30,8,22,0,500
+EMP165,Basma Nabil,Operations,Sherif Farouk,21,2,19,150,3000
+EMP166,Amira Zaki,Administration and Facilities,Ali Hegazy,21,3,18,150,4000
+EMP167,Amira Salem,Human Resources,Mostafa Salem,21,1,20,400,6000
+EMP168,Yasser Youssef,Information Technology,Alaa Fouad,21,0,21,0,3000
+EMP169,Eman Hegazy,Finance,Mina Mostafa,21,3,18,150,3000
+EMP170,Tarek Farouk,Sales and Business Development,Youssef Soliman,21,10,11,250,500
+EMP171,Lina Rashad,Operations,Jana Hegazy,30,19,11,300,5000
+EMP172,Ibrahim Mansour,Finance,Mina Mostafa,21,19,2,200,1500
+EMP173,Noha Sabry,Operations,Sherif Farouk,21,13,8,0,0
+EMP174,Kareem Adel,Administration and Facilities,Dina Badawi,21,7,14,100,2000
+EMP175,Sherif Ragab,Legal and Compliance,Mennatallah Mahmoud,21,3,18,0,2500
+EMP176,Eman Lotfy,Finance,Mina Mostafa,21,11,10,0,6000
+EMP177,Ibrahim Salem,Sales and Business Development,Rania Salem,30,26,4,0,0
+EMP178,Mohamed Zaki,Administration and Facilities,Ali Hegazy,30,23,7,0,500
+EMP179,Ali Farouk,Sales and Business Development,Youssef Soliman,21,17,4,200,2000
+EMP180,Wael Fathy,Sales and Business Development,Youssef Soliman,21,21,0,500,2500
+EMP181,Habiba Ibrahim,Finance,Hassan Sabry,21,19,2,0,2000
+EMP182,Doaa Fathy,Finance,Hassan Sabry,21,6,15,0,6000
+EMP183,Ayman Saad,Information Technology,Alaa Fouad,21,3,18,0,4000
+EMP184,Nour Farouk,Information Technology,Alaa Fouad,30,8,22,250,1000
+EMP185,Nada Ragab,Information Technology,Alaa Fouad,21,19,2,250,6000
+EMP186,Dina Soliman,Operations,Jana Hegazy,21,21,0,400,1500
+EMP187,Mohamed Mostafa,Sales and Business Development,Youssef Soliman,30,22,8,500,1500
+EMP188,Mennatallah Fathy,Information Technology,Alaa Fouad,21,5,16,0,5000
+EMP189,Amr Mahmoud,Sales and Business Development,Rania Salem,30,23,7,300,0
+EMP190,Adel Ali,Administration and Facilities,Dina Badawi,21,6,15,100,2500
+EMP191,Tarek Abdelrahman,Information Technology,Alaa Fouad,21,11,10,0,2000
+EMP192,Fady Adel,Administration and Facilities,Dina Badawi,21,4,17,0,5000
+EMP193,Jana Nasser,Human Resources,Mostafa Salem,21,8,13,150,6000
+EMP194,Hany Nabil,Finance,Mina Mostafa,21,14,7,100,1500
+EMP195,Salma Fouad,Finance,Hassan Sabry,21,3,18,0,2500
+EMP196,Hossam Farouk,Finance,Hassan Sabry,21,21,0,250,3000
+EMP197,Alaa Mahmoud,Administration and Facilities,Ali Hegazy,30,12,18,250,0
+EMP198,Ali Fathy,Information Technology,Osama Osman,21,6,15,500,500
+EMP199,Mahmoud Hegazy,Information Technology,Alaa Fouad,21,3,18,0,3000
+EMP200,Fady Hassan,Legal and Compliance,Mennatallah Mahmoud,30,12,18,200,1000

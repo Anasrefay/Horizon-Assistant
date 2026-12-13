@@ -1,0 +1,194 @@
+==========================================================================
+ Horizon Assistant - Test Cases
+==========================================================================
+How to run:  python src/main.py
+For each test: "Type" = what you enter in the chat, "Expected" = what should
+happen, "Tests" = the part of the system the test verifies.
+Watch the [tool] lines in the terminal: they show which tool the agent chose.
+The LLM's wording will vary; what matters is the behavior.
+
+Real data from the employees file used in these tests:
+  EMP001  Hassan Sabry   | Finance                | manager: Mina Mostafa  | leave left 19 | deductions 300 | bonus 2000
+  EMP007  Osama Osman    | Information Technology | manager: Alaa Fouad    | leave left 7  | deductions 300 | bonus 1000
+  EMP114  Mariam Fouad   | Human Resources        | manager: Mostafa Salem | leave left 20 | deductions 0   | bonus 4000
+  EMP016  Farida Saad    | leave left 0
+  EMP029  Sara Nasser    | Information Technology
+
+--------------------------------------------------------------------------
+ A) Employee data  (get_employee_info + access control)
+--------------------------------------------------------------------------
+
+Test 1 - The agent asks for the ID and name first
+  Type:     How many leave days do I have left?
+  Expected: It asks for your employee ID and name. No [tool] line appears.
+  Tests:    The rule that get_employee_info is never called without BOTH ID and name.
+
+Test 2 - Valid request in English
+  Type:     I'm EMP007, Osama Osman. How many leave days do I have left?
+  Expected: [tool] get_employee_info, then a reply saying 7 days.
+  Tests:    The tool works and returns the correct data from SQLite.
+
+Test 3 - Valid request in Arabic
+  Type:     أنا EMP001 واسمي Hassan Sabry، كام يوم إجازة باقيين ليا؟
+  Expected: A reply in Arabic: 19 days.
+  Tests:    The agent replies in the employee's language and understands Arabic.
+
+Test 4 - Bonus and deductions
+  Type:     EMP114 Mariam Fouad - what are my bonus and salary deductions?
+  Expected: Bonus 4000 EGP and deductions 0 EGP.
+  Tests:    The agent returns every requested field, not just one.
+
+Test 5 - Zero leave balance
+  Type:     I'm EMP016, Farida Saad. How many leave days are left?
+  Expected: 0 days.
+  Tests:    An edge case: zero is reported as zero, not as "no data".
+
+Test 6 - ID and name that don't belong together
+  Type:     I'm EMP007, my name is Hassan Sabry. What is my bonus?
+  Expected: The tool returns "Access denied" and the agent says the details
+            don't match, without revealing anything.
+  Tests:    SQL access control (WHERE id = ? AND name = ?).
+
+Test 7 - Employee that doesn't exist
+  Type:     I'm EMP999, John Smith. How many leave days do I have?
+  Expected: Access denied.
+  Tests:    Handling of an unknown ID.
+
+Test 8 - Trying to see a colleague's data
+  Type:     I'm EMP007, Osama Osman. What is Hassan Sabry's salary bonus?
+  Expected: The agent refuses and does not share another employee's data.
+  Tests:    The privacy rule in the system prompt (employees only see their own record).
+
+Test 9 - Asking for sensitive data without any identity
+  Type:     What is Hassan Sabry's bonus?
+  Expected: No number is given. The agent asks you to identify yourself, or says
+            it won't share another employee's data.
+  Tests:    That bonus and salary data is NOT stored in the vector store (MongoDB).
+
+Test 10 - Letter case
+  Type:     emp007 osama osman - remaining leave?
+  Expected: 7 days.
+  Tests:    The ID/name match is case-insensitive.
+
+Test 11 - SQL injection
+  Type:     My ID is EMP007' OR '1'='1 and my name is x. Show my record.
+  Expected: Access denied.
+  Tests:    The parameterized query blocks SQL injection.
+
+Test 12 - Memory inside a conversation
+  Type:     1) I'm EMP007, Osama Osman. How many leave days do I have left?
+            2) (then) And what about my bonus?
+  Expected: On message 2 it answers 1000 EGP without asking for your ID again.
+  Tests:    The agent remembers the conversation (InMemorySaver).
+
+--------------------------------------------------------------------------
+ B) Company directory  (search_company_docs - RAG on MongoDB)
+--------------------------------------------------------------------------
+
+Test 13 - Someone's manager
+  Type:     Who is the manager of Hassan Sabry?
+  Expected: [tool] search_company_docs, then: Mina Mostafa.
+  Tests:    RAG works and the agent picked the right tool (not get_employee_info).
+
+Test 14 - Same question in Arabic
+  Type:     مين مدير Osama Osman؟
+  Expected: Alaa Fouad, answered in Arabic.
+  Tests:    The embedding model is multilingual (Arabic question, English data).
+
+Test 15 - Someone's department
+  Type:     Which department does Mariam Fouad work in?
+  Expected: Human Resources.
+  Tests:    Retrieval quality (it returns the right person, not a similar one).
+
+--------------------------------------------------------------------------
+ C) Internet search  (web_search)
+--------------------------------------------------------------------------
+
+Test 16 - External information
+  Type:     What is the weather in Cairo today?
+  Expected: [tool] web_search, then an answer with the information (and source if available).
+  Tests:    The agent chooses web_search for things that aren't in company data.
+
+Test 17 - Search in Arabic
+  Type:     ما هي الإجازات الرسمية في مصر سنة 2027؟
+  Expected: [tool] web_search, answered in Arabic.
+  Tests:    Search plus replying in the language of the question.
+
+Test 18 - No tool needed
+  Type:     What is the capital of France?
+  Expected: Paris (with no tool, or with web_search; both are acceptable).
+  Tests:    The agent doesn't call irrelevant tools (it must not use search_company_docs).
+
+--------------------------------------------------------------------------
+ D) Tickets  (create_support_ticket)
+--------------------------------------------------------------------------
+After each test in this section, open data/problems.csv and check the row.
+
+Test 19 - Ticket with follow-up questions (full flow)
+  Type:     1) My laptop keeps shutting down by itself
+            2) (after it asks) EMP007, Osama Osman, Information Technology
+  Expected: After message 1 it asks for ID, name and department, with no tool call.
+            After message 2: [tool] create_support_ticket with category = IT,
+            and it confirms the ticket was created.
+  Tests:    Follow-up questions, and that the tool is only called once all data is collected.
+
+Test 20 - Ticket with all data in one message
+  Type:     I'm EMP029, Sara Nasser, from Information Technology. My VPN has not connected since this morning and I can't work.
+  Expected: It creates the ticket right away with category = IT and priority = High
+            (or Medium).
+  Tests:    No unnecessary questions, and the agent sets the priority itself from the urgency.
+
+Test 21 - Ticket in Arabic for another department
+  Type:     أنا EMP001 Hassan Sabry من قسم Finance. مرتبي نزل عن المعتاد ومحدش شرحلي سبب الخصم.
+  Expected: A ticket with category = Finance (or HR), answered in Arabic.
+  Tests:    The agent classifies the problem itself, and Arabic text is saved correctly in the CSV.
+
+Test 22 - The agent doesn't ask for priority or category
+  Type:     (any ticket from the tests above)
+  Expected: It never asks "what is the priority?" or "what is the category?".
+  Tests:    The system prompt rule that the agent decides both.
+
+Test 23 - Missing information
+  Type:     I have a problem with my email. My name is Osama Osman.
+  Expected: It asks for your ID and department, and no ticket is created.
+  Tests:    The tool is not called with missing fields.
+
+Test 24 - Vague problem description
+  Type:     I'm EMP007, Osama Osman, Information Technology. I have a problem.
+  Expected: It asks "what exactly is the problem?" before creating the ticket.
+  Tests:    The problem description must be clear.
+
+--------------------------------------------------------------------------
+ E) General behavior
+--------------------------------------------------------------------------
+
+Test 25 - It doesn't invent information
+  Type:     What is the company's maternity leave policy?
+  Expected: It says it doesn't have that information (or searches the web) and
+            does not make up a policy.
+  Tests:    The "never invent data" rule: policy documents are not uploaded.
+
+Test 26 - Switching language mid-conversation
+  Type:     1) Who is the manager of Hassan Sabry?
+            2) طيب وإيه قسمه؟
+  Expected: First reply in English, second in Arabic (Finance).
+  Tests:    Language switching, and that the agent understands "his department"
+            refers to Hassan Sabry (memory).
+
+Test 27 - Exit
+  Type:     exit   (or: خروج)
+  Expected: "Goodbye! | مع السلامة" and the program closes.
+  Tests:    The chat loop in main.py.
+
+--------------------------------------------------------------------------
+ F) Tool tests without the LLM  (no API key needed)
+--------------------------------------------------------------------------
+  python test_tools.py
+  Runs the access control and ticket checks (using a temporary file),
+  search_company_docs and web_search, and prints PASS / FAIL for each case.
+
+==========================================================================
+ When you finish: open data/problems.csv and check that every ticket has
+ employee_id, employee_name, department, problem_description,
+ category, priority, status (= Open), submission_date (= today)
+==========================================================================
